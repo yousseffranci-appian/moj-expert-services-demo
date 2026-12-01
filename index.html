@@ -382,6 +382,7 @@ a{color:#0A4976}a:hover{color:#0d5a8f}
 <div class="row">
 <section class="card" style="flex:2 1 500px;min-width:0">
 <div class="ch"><h2 class="h2">{{ t.eligible }}</h2><span class="ai">✦ {{ t.rankedAi }}</span></div>
+<div class="note ok" style="margin:12px 22px 4px">✓ {{ t.infoCheck }}</div>
 <div role="radiogroup" aria-label="{{ t.eligible }}">
 <template data-for="experts" data-as="e">
 <div style="{{ e.wrap }}">
@@ -390,11 +391,16 @@ a{color:#0A4976}a:hover{color:#0d5a8f}
 <span style="flex:none;width:44px;height:44px;border-radius:9999px;background:{{ e.bg }};color:#083a5e;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ e.i }}</span>
 <span style="flex:1 1 160px;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">{{ e.name }}</span><span class="src">{{ e.sub }}</span></span>
 <span style="flex:0 0 150px;display:flex;align-items:center;gap:8px"><span style="flex:1;height:6px;border-radius:9999px;background:#eef3f3;overflow:hidden;display:flex"><span style="{{ e.bar }}"></span></span><span class="num" style="font-size:15px;font-weight:600;color:#0A4976">{{ e.score }}%</span></span>
+<span class="{{ e.confCls }}" style="flex:none">{{ e.conf }}</span>
 </button>
 <template data-if="e.on"><div class="fade" style="display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 16px;padding-inline-start:78px"><template data-for="e.reasons" data-as="r"><span class="tag neu" style="font-weight:500">{{ r }}</span></template><template data-if="e.warn"><span class="tag wait">{{ e.warn }}</span></template></div></template>
 </div>
 </template>
 </div>
+<div style="padding:10px 22px 0"><button type="button" class="btn2" onClick="{{ toggleMoreEx }}" aria-expanded="{{ moreEx }}" style="min-height:36px;font-size:13px">{{ moreExLabel }}</button></div>
+<template data-if="moreEx"><div class="fade" style="margin:10px 22px 0;border:1px dashed #c9d6e2;border-radius:12px;overflow:hidden">
+<template data-for="moreExperts" data-as="x"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-bottom:1px solid #f2f4f4"><span style="flex:none;width:36px;height:36px;border-radius:9999px;background:#eef2f5;color:#083a5e;font-weight:700;display:flex;align-items:center;justify-content:center">{{ x.i }}</span><span style="flex:1 1 160px;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">{{ x.name }}</span><span class="src">{{ x.sub }} · {{ x.line }}</span></span><span class="num" style="font-weight:600;color:#5b7a95">{{ x.score }}%</span><span class="tag wait">{{ x.conf }}</span></div></template>
+<span class="src" style="display:block;padding:8px 16px">{{ t.moreExNote }}</span></div></template>
 <section aria-labelledby="why-title" class="fade" style="margin:16px 22px 0;padding:16px 18px;border-radius:14px;border:1px solid #e2d6ad;background:linear-gradient(180deg,#fdfaf0,#fff)">
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h3 id="why-title" style="margin:0;font-size:15px;font-weight:700;color:#0A4976">{{ why.title }}</h3><span class="ai">✦ {{ t.whyTag }}</span></div>
 <p style="margin:0 0 12px;font-size:14px;line-height:1.9">{{ why.text }}</p>
@@ -427,6 +433,7 @@ a{color:#0A4976}a:hover{color:#0d5a8f}
 <div style="display:flex;flex-direction:column;gap:6px"><h1 class="h1">{{ t.reviewHTitle }}</h1><span class="sub">{{ t.reviewHSub }}</span></div>
 <template data-if="noReportYet"><section class="card empty"><span>{{ t.reviewEmpty }}</span><span class="tag neu">{{ whereNow }}</span></section></template>
 <template data-if="hamadTodo">
+<section class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#fdfaf0,#fff)"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 class="h2" style="font-size:15px">{{ t.revSumTitle }}</h2><span class="ai">✦ AI</span></div><p style="margin:0;font-size:14px;line-height:1.9">{{ t.revSum }}</p></section>
 <div class="row">
 <section class="card" style="flex:1 1 360px;min-width:0">
 <div class="ch"><h2 class="h2">{{ t.precheck }}</h2><span class="ai">✦ {{ t.auto }}</span></div>
@@ -531,8 +538,9 @@ a{color:#0A4976}a:hover{color:#0d5a8f}
 <div class="bd">
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:12px;background:linear-gradient(90deg,#fbf6e6,#e9f0f7)">
 <span style="display:flex;flex-direction:column;gap:4px"><span class="ai" style="background:#fff;align-self:flex-start">✦ {{ t.aiFoundTitle }}</span><span style="font-size:13px;line-height:1.7">{{ aiFoundText }}</span></span>
-<button type="button" onClick="{{ openModal }}" class="btn" style="background:#0f6cbd;box-shadow:none">{{ t.newMeeting }}</button>
+<span style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onClick="{{ openModal }}" class="btn2" style="min-height:40px">{{ t.changeSlot }}</button><button type="button" onClick="{{ confirmSlot }}" class="btn" style="background:#0f6cbd;box-shadow:none">{{ t.confirmSlot }}</button></span>
 </div>
+<span class="src">{{ t.autoNotify }}</span>
 </div>
 </template>
 <template data-if="bookingPending">
@@ -557,6 +565,12 @@ a{color:#0A4976}a:hover{color:#0d5a8f}
 <template data-for="partyStatus" data-as="p"><tr><td style="font-weight:600">{{ p.name }}</td><td><span class="{{ p.respCls }}">{{ p.resp }}</span></td><td><span class="{{ p.ackCls }}">{{ p.ack }}</span></td><td><span class="{{ p.upCls }}">{{ p.up }}</span></td></tr></template>
 </tbody></table>
 <span class="src">{{ t.reminderNote }}</span>
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid #eef1f1">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:13px">{{ t.postLogTitle }}</strong><template data-if="canPostpone"><button type="button" class="btn2" onClick="{{ togglePost }}" style="min-height:34px;font-size:12px">{{ t.postBtn }}</button></template></div>
+<template data-if="noPostps"><span class="src">{{ t.postNone }}</span></template>
+<template data-for="postps" data-as="p"><span class="tag wait" style="align-self:flex-start;white-space:normal">{{ p.text }}</span></template>
+<template data-if="postOpen"><div class="fade" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px"><label class="lbl" style="flex:1 1 240px;font-size:12px">{{ t.postReasonL }}<select class="inp" onChange="{{ setPostReason }}" style="height:38px;font-size:13px"><template data-for="postReasonOpts" data-as="o"><option value="{{ o.value }}" selected="{{ o.sel }}">{{ o.label }}</option></template></select></label><button type="button" class="btn2" onClick="{{ togglePost }}" style="min-height:38px">{{ t.postCancel }}</button><button type="button" class="btn" onClick="{{ doPostpone }}" style="min-height:38px">{{ t.postConfirm }}</button></div></template>
+</div>
 </div>
 </template>
 </section>
@@ -661,6 +675,12 @@ a{color:#0A4976}a:hover{color:#0d5a8f}
 </template>
 </section>
 
+<section class="card">
+<div class="ch"><div style="display:flex;flex-direction:column;gap:2px"><h2 class="h2" style="font-size:15px">{{ t.paperTitle }}</h2><span class="src">{{ t.paperItem }}</span></div><template data-if="paper1"><span class="tag ok">✓ {{ t.paperStatus }}</span></template></div>
+<div class="bd"><span style="font-size:13px;line-height:1.75">{{ t.paperWhy }}</span>
+<template data-if="paper0"><button type="button" class="btn2" onClick="{{ scanPaper }}" style="align-self:flex-start">{{ t.paperBtn }}</button></template>
+<template data-if="paper1"><span class="note ok">{{ t.paperDone }}</span></template></div>
+</section>
 <div class="row">
 <section class="card" style="flex:3 1 520px;min-width:0;overflow-x:auto">
 <div class="ch"><h2 class="h2">{{ t.registerTitle }}</h2><span class="sub">{{ registerCount }}</span></div>
@@ -679,9 +699,14 @@ a{color:#0A4976}a:hover{color:#0d5a8f}
 <template data-for="t.visitFields" data-as="f"><label class="lbl" style="font-size:12px">{{ f.l }}<input class="inp" value="{{ f.v }}" placeholder="{{ f.p }}" readOnly="{{ f.ro }}" style="height:38px;font-size:13px"></label></template>
 <label class="lbl" style="font-size:12px">{{ t.visitDecision }}<select class="inp" style="height:38px;font-size:13px"><option>{{ t.optAccepted }}</option><option>{{ t.optRejected }}</option><option>{{ t.optReplaced }}</option></select></label>
 </div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#f5f8fa;border:1px solid #e1e8ef"><strong style="font-size:12px;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A4976" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>{{ t.mobileTitle }}</strong>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><template data-for="t.mobilePhotos" data-as="ph"><figure style="margin:0;display:flex;flex-direction:column;gap:4px"><span style="height:64px;border-radius:8px;background:linear-gradient(135deg,#cfd9e2,#eef2f5);display:flex;align-items:center;justify-content:center;color:#5b7a95"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span><figcaption class="src" style="font-size:11px">{{ ph }}</figcaption></figure></template></div>
+<span class="src" style="display:flex;align-items:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0A4976" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{ t.mobileGps }}</span><span class="src">{{ t.mobileNote }}</span></div>
 <button type="button" class="btn" onClick="{{ recordVisit }}" style="align-self:flex-start">{{ t.recordVisit }}</button>
 </template>
-<template data-if="visit2"><span class="note ok">{{ t.visitDone }}</span></template>
+<template data-if="visit2"><span class="note ok">{{ t.visitDone }}</span><div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#f5f8fa;border:1px solid #e1e8ef"><strong style="font-size:12px;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A4976" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>{{ t.mobileTitle }}</strong>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><template data-for="t.mobilePhotos" data-as="ph"><figure style="margin:0;display:flex;flex-direction:column;gap:4px"><span style="height:64px;border-radius:8px;background:linear-gradient(135deg,#cfd9e2,#eef2f5);display:flex;align-items:center;justify-content:center;color:#5b7a95"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span><figcaption class="src" style="font-size:11px">{{ ph }}</figcaption></figure></template></div>
+<span class="src" style="display:flex;align-items:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0A4976" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{ t.mobileGps }}</span><span class="src">{{ t.mobileNote }}</span></div></template>
 </div>
 </section>
 </div>
@@ -1146,7 +1171,7 @@ class Component extends DCLogic {
       approved: false, dsp: 0, delivered: false, courtOpened: false,
       auditFilter: 'all', audit: [],
       extract: 0, docTab: 'claim', focusKey: null, upBusy: { ahmad: false, talal: false },
-      drafted: {}, stream: null, chat: [], chatInput: '', hlMatch: true, guideMin: false, calShow: { mahmoud: true, ahmad: true, talal: true }, modal: false, mTab: 'event', mtgTeams: true, mtgOffer: true, offered: [], room: 'none', bookingSent: false, picks: { ahmad: [], talal: [] }, bkDone: { ahmad: false, talal: false }, transcript: 0, trStep: 0, minSel: null, extraCals: [], extraShow: {}, dirOpen: false, dirQ: '', msign: { ahmad: false, talal: false }, mobj: { ahmad: '', talal: '' }, objOpen: { ahmad: false, talal: false },
+      drafted: {}, stream: null, chat: [], chatInput: '', hlMatch: true, guideMin: false, calShow: { mahmoud: true, ahmad: true, talal: true }, modal: false, mTab: 'event', mtgTeams: true, mtgOffer: false, moreEx: false, postOpen: false, postReason: 0, postps: [], paper: 0, offered: [], room: 'none', bookingSent: false, picks: { ahmad: [], talal: [] }, bkDone: { ahmad: false, talal: false }, transcript: 0, trStep: 0, minSel: null, extraCals: [], extraShow: {}, dirOpen: false, dirQ: '', msign: { ahmad: false, talal: false }, mobj: { ahmad: '', talal: '' }, objOpen: { ahmad: false, talal: false },
       regAt: null, asgAt: null, dlvAt: null
     };
     try {
@@ -1203,7 +1228,7 @@ class Component extends DCLogic {
         clearInterval(self.timer); self.timer = null;
         self.log([
           ['sys', 8, 'النظام', 'System', 'جمع الملف الإلكتروني وفحص اكتماله وختمه', 'Bundled, checked and sealed the e-file', 'التقرير والمحضر وسجل الأدلة والتوقيعات', 'Report, minutes, evidence register, signatures'],
-          ['sys', 8, 'النظام', 'System', 'أرسل الملف إلى المحكمة', 'Sent the e-file to the Court', 'الدائرة التجارية · بوابة المحكمة', 'Commercial Circuit · Court portal'],
+          ['sys', 8, 'النظام', 'System', 'أرسل الملف إلى المحكمة', 'Sent the e-file to the Court', 'الدائرة التجارية · بوابة المحكمة', 'Commercial Division · Court portal'],
           ['sys', 8, 'النظام', 'System', 'سجّل استلام المحكمة وأبلغ الطرفين', 'Logged Court receipt and notified both parties', 'الحالة: تم التسليم · ضمن الموعد', 'Status: Delivered · on time']
         ], { dsp: 6, delivered: true, dlvAt: Date.now(), toast: self.state.lang === 'ar' ? 'سُلّم التقرير إلى المحكمة وسُجّل الاستلام' : 'Report delivered to the Court; receipt logged' });
       } else self.setState({ dsp: d });
@@ -1216,7 +1241,7 @@ class Component extends DCLogic {
       ar: {
         brand: 'منصة الخبراء', search: 'بحث', searchPh: 'ابحث برقم القضية أو اسم الطرف أو المستند', viewAs: 'عرض كـ', switchTitle: 'تبديل الشخص (بيئة العرض)',
         otherCode: 'en', other: 'EN', navAria: 'التنقل', helpTitle: 'الذكاء الاصطناعي يقترح، وأنت تقرر', helpText: 'كل اقتراح آلي معلَّم ومصدره ظاهر، وكل قرار يُسجَّل في سجل التدقيق.', close: 'إغلاق',
-        caseAria: 'بيانات القضية', caseNo: 'القضية 2026-00147', parties: 'شركة الأفق للتوريدات ضد شركة المدى للخدمات', spec: 'محاسبة', gov: 'محافظة العاصمة', court: 'المحكمة الكلية · الدائرة التجارية', stagesAria: 'مراحل القضية',
+        caseAria: 'بيانات القضية', caseNo: 'القضية 2026-00147', parties: 'شركة الأفق للتوريدات ضد شركة المدى للخدمات', spec: 'محاسبة', gov: 'محافظة العاصمة', court: 'المحكمة · الدائرة التجارية', stagesAria: 'مراحل القضية',
         stageTitles: ['الإحالة', 'التوجيه', 'التعيين', 'المراجعة والجدولة', 'الإجراءات والأدلة', 'تقرير الخبير', 'المراجعة والاعتماد', 'الإرسال للمحكمة'],
         newTitle: 'إحالة جديدة إلى الإدارة العامة للخبراء', newSub: 'ارفعي ملفات القضية، وسيقرأها الذكاء الاصطناعي ويعبّئ الإحالة لتراجعيها.',
         regTitle: 'أُرسلت الإحالة وسُجّلت القضية 2026-00147', regText: 'الحالة: مُحالة. وُجّهت آلياً إلى قسم المحاسبة في محافظة العاصمة، وستتابعين كل تحديث في قضايا المحكمة.', toCourtCases: 'قضايا المحكمة',
@@ -1224,7 +1249,7 @@ class Component extends DCLogic {
         courtDocs: 'مستندات المحكمة', courtDocsSub: 'حزمة القضية الرئيسية · 6 ملفات', dropText: 'اسحب الملفات هنا أو ارفعها من جهازك', uploadCourt: 'رفع ملفات القضية (6)', dropHint: 'PDF أو مستندات ورقية ممسوحة ضوئياً',
         colDoc: 'المستند', colType: 'النوع', colAi: 'القراءة الآلية', readOk: 'قُرئ', draftSaved: 'تُحفظ المسودة تلقائياً', continue: 'متابعة',
         caseDetails: 'بيانات القضية', aiFilled: 'عُبّئت آلياً · راجعيها',
-        refFields: [{ l: 'المدّعي', v: 'شركة الأفق للتوريدات', s: 'صحيفة الدعوى' }, { l: 'المدّعى عليه', v: 'شركة المدى للخدمات', s: 'صحيفة الدعوى' }, { l: 'المبلغ المطالب به (د.ك)', v: '23,000.000', s: 'صحيفة الدعوى' }, { l: 'المحكمة والدائرة', v: 'المحكمة الكلية · الدائرة التجارية', s: 'الحكم التمهيدي' }, { l: 'المحافظة', v: 'العاصمة', s: 'وصف القضية وتفاصيلها' }, { l: 'العقد', v: 'SUP-2025-01 · 12 يناير 2025', s: 'صحيفة الدعوى' }],
+        refFields: [{ l: 'المدّعي', v: 'شركة الأفق للتوريدات', s: 'صحيفة الدعوى' }, { l: 'المدّعى عليه', v: 'شركة المدى للخدمات', s: 'صحيفة الدعوى' }, { l: 'المبلغ المطالب به (د.ك)', v: '23,000.000', s: 'صحيفة الدعوى' }, { l: 'المحكمة والدائرة', v: 'المحكمة · الدائرة التجارية', s: 'الحكم التمهيدي' }, { l: 'المحافظة', v: 'العاصمة', s: 'وصف القضية وتفاصيلها' }, { l: 'العقد', v: 'SUP-2025-01 · 12 يناير 2025', s: 'صحيفة الدعوى' }],
         deadline: 'الموعد النهائي لتقرير الخبير *', dlHelp: 'لم يُذكر تاريخ الحكم في الملفات، فتُرك فارغاً. أدخليه يدوياً.', dlErr: 'هذا الحقل مطلوب قبل المتابعة.', dlOk: 'أُدخل يدوياً وسيُسجَّل ذلك.',
         tasksTitle: 'مهام الخبير كما وردت في الحكم التمهيدي',
         tasks: ['فحص العلاقة التعاقدية', 'فحص الحسابات والمدفوعات', 'التحقق من التحويل المتنازع عليه (6,000 د.ك)', 'فحص المرتجعات (4,000 د.ك)', 'فحص التأخير والخصم (2,000 د.ك)', 'إعداد التسوية النهائية مع الأرصدة البديلة', 'بيان أوجه الخلاف والمستندات الناقصة'],
@@ -1232,14 +1257,14 @@ class Component extends DCLogic {
         back: 'السابق', toReview: 'متابعة إلى المراجعة', reviewTitle: 'راجعي الإحالة قبل الإرسال',
         declare: 'أقرّ بأنني راجعت البيانات المعبّأة آلياً، وأن الإحالة مطابقة للحكم التمهيدي.', sendRef: 'إرسال الإحالة',
         rk: ['المدّعي', 'المدّعى عليه', 'المبلغ المطالب به', 'المحكمة', 'الموعد النهائي', 'مهام الخبير', 'المستندات', 'مستندات ناقصة', 'أمانة الخبير'],
-        rv: ['شركة الأفق للتوريدات', 'شركة المدى للخدمات', '23,000 د.ك', 'المحكمة الكلية · الدائرة التجارية', '', '7 مهام', '6 مستندات', '4 (ستُطلب من الطرفين)', 'مودعة · تحقق منها نظام التحصيل (المادة 4)'],
+        rv: ['شركة الأفق للتوريدات', 'شركة المدى للخدمات', '23,000 د.ك', 'المحكمة · الدائرة التجارية', '', '7 مهام', '6 مستندات', '4 (ستُطلب من الطرفين)', 'مودعة · تحقق منها نظام التحصيل (المادة 4)'],
         courtCases: 'قضايا المحكمة', courtCasesSub: 'القضايا المحالة من الدائرة التجارية إلى الإدارة العامة للخبراء.', colCase: 'القضية', colParties: 'الأطراف', colStatus: 'الحالة', colUpdated: 'آخر تحديث',
         receivedTitle: 'الملف الإلكتروني لتقرير الخبير', download: 'تنزيل', confirmReceiptNote: 'يُسجَّل اطلاعك في سجل التدقيق.', confirmReceipt: 'فتح التقرير وتأكيد الاطلاع',
         dashTitle: 'لوحة المتابعة', deptCases: 'قضايا الإدارة', liveNote: 'تتحدّث مباشرة مع كل خطوة', colStage: 'المرحلة', colOwner: 'المسؤول', colSla: 'المهلة',
-        routeTitle: 'التوجيه الذكي', routeSub: 'تُوجَّه القضايا آلياً. تصل إلى نائب الرئيس فقط القضايا منخفضة الثقة.', routeEmpty: 'لا توجد قرارات توجيه بعد. تظهر هنا القضية فور إرسال المحكمة للإحالة.',
+        routeTitle: 'التوجيه الذكي', routeSub: 'تُوجَّه القضايا آلياً. تصل إلى نائب رئيس الإدارة فقط القضايا منخفضة الثقة.', routeEmpty: 'لا توجد قرارات توجيه بعد. تظهر هنا القضية فور إرسال المحكمة للإحالة.',
         autoRouted: 'وُجّهت آلياً · لا تحتاج مراجعة', govLabel: 'المحافظة', govCapital: 'العاصمة', govWhy: 'من موقع القضية وفق قاعدة ثابتة، وليس بالذكاء الاصطناعي', rule: 'قاعدة',
         specLabel: 'التخصص', eng: 'هندسة', wordsLabel: 'كلمات من مهام المحكمة اعتمد عليها:', words: ['الحسابات', 'المدفوعات', 'التحويل', 'المرتجعات', 'الخصم'],
-        queueLabel: 'قائمة الانتظار', queue: 'العاصمة · قسم المحاسبة · حمد', routeNote: 'الثقة عالية، لذا لم تُعرض القضية على نائب الرئيس. يُحفظ ناتج النموذج في سجل التدقيق.',
+        queueLabel: 'قائمة الانتظار', queue: 'العاصمة · قسم المحاسبة · حمد', routeNote: 'الثقة عالية، لذا لم تُعرض القضية على نائب رئيس الإدارة. يُحفظ ناتج النموذج في سجل التدقيق.',
         assignTitle: 'تعيين خبير', assignSub: 'تظهر اقتراحات الذكاء الاصطناعي تلقائياً عند وصول القضية إلى القسم.', assignEmpty: 'لا توجد قضايا بانتظار التعيين.',
         eligible: 'الخبراء المؤهلون · محاسبة العاصمة', rankedAi: 'مرتّبون بالذكاء الاصطناعي', overrideReason: 'سبب اختيار خبير غير المقترح *', overrideHelp: 'يُحفظ بجانب اقتراح الذكاء الاصطناعي.',
         slaNote: 'تبدأ المهلة عند التأكيد ويُبلَّغ الخبير فوراً.', assignBtn: 'تعيين ',
@@ -1247,13 +1272,13 @@ class Component extends DCLogic {
         rulesTitle: 'شروط الأهلية', rules: ['أمانة الخبير مودعة (المادة 4)', 'غير موقوف وليس في إجازة', 'أقل من 10 قضايا نشطة', 'لا ارتباط بأي من الطرفين', 'ملاءمة الدرجة بين 70% و85%', 'الترتيب: قضايا مشابهة مقبولة، العبء، التناوب'],
         assignedNote: 'بدأت المهلة. ستعود القضية إليك للمراجعة بعد أن يرفع الخبير تقريره.', assignedA: 'عُيّن ', acceptWait: 'بانتظار قبول الخبير', acceptOk: 'قبل الخبير القضية',
         reviewHTitle: 'مراجعة التقرير', reviewHSub: 'تضيف ملاحظات غير ملزمة، ولا يمكنك تعديل نص التقرير.', reviewEmpty: 'لا توجد تقارير بانتظار مراجعتك.',
-        precheck: 'الفحص الآلي قبل المراجعة', auto: 'آلي', gapExplained: 'شرح الخبير: الأصل يُفحص في زيارة المستودع، والبند مدرج نقطةً مفتوحة في القسم 7. يمكنك المتابعة.',
+        precheck: 'الفحص الآلي قبل المراجعة', auto: 'آلي', gapExplained: 'شرح الخبير: الأصل محفوظ في المستودع ويُرفق بعد الزيارة، والبند مدرج نقطةً مفتوحة في القسم 7. يمكنك المتابعة.',
         notesTitle: 'ملاحظاتك على التقرير', nonBinding: 'غير ملزمة', noEditNote: 'تُرسل الملاحظات إلى الخبير ليطبّق ما يوافق عليه. لا تملك صلاحية تعديل النص.', noNotes: 'لا ملاحظات · إرسال للمراقب', sendNotes: 'إرسال الملاحظات للخبير',
         hamadDoneA: 'أُرسلت الملاحظات إلى الخبير', hamadDoneB: 'أُرسل التقرير إلى المراقب دون ملاحظات',
         noAssignment: 'لا توجد قضايا مسندة إليك حالياً.', newAssignment: 'تكليف جديد', fromHamad: 'من حمد · رئيس القسم', conflictNote: 'إذا كان لديك تعارض مصالح مع أي من الطرفين فأفصح عنه بدل القبول، وستعود القضية إلى رئيس القسم.', slaStarted: 'المهلة بدأت عند التعيين', acceptCase: 'قبول القضية',
         schTitle: 'جدولة الجلسة · مساعد الجدولة', week: '13 – 17 ديسمبر 2026', gridAria: 'التوفر', dayNames: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'], month: 'ديسمبر',
         aiFirst: 'أول موعد متاح للجميع', modeLabel: 'طريقة الجلسة', inPerson: 'حضورياً', video: 'اتصال مرئي', locP: 'المكان', locPV: 'الإدارة العامة للخبراء · قاعة الجلسات', locV: 'الرابط', locVV: 'يُرسل مع الإشعار',
-        requestTitle: 'طلب المستندات المرفق بالإشعار', requests: ['العقد', 'إشعار البنك', 'إثبات الدفع', 'إشعارات الإرجاع', 'إشعار الدائن', 'محاضر التسليم'], requestNote: 'أُعدّ من الفجوات التي رُصدت عند الإحالة', channelsNote: 'تُرسل الدعوة من Outlook مع رابط Teams، ويصل الإشعار أيضاً عبر البوابة والرسائل النصية.', sendNotice: 'إرسال دعوة Outlook وTeams',
+        requestTitle: 'طلب المستندات المرفق بالإشعار', requests: ['العقد', 'إشعار البنك', 'إثبات الدفع', 'إشعارات الإرجاع', 'إشعار الدائن', 'محاضر التسليم'], requestNote: 'أُعدّ من الفجوات التي رُصدت عند الإحالة', channelsNote: 'تُرسل الدعوة من Outlook مع رابط Teams، ويصل الإشعار أيضاً بالرسائل النصية والبريد الإلكتروني والبوابة.', sendNotice: 'إرسال دعوة Outlook وTeams',
         hearingSet: 'حُددت الجلسة', colParty: 'الطرف', colChannels: 'القنوات', colAck: 'الإقرار بالاستلام', colDocs: 'المستندات', delivered3: 'البوابة · رسالة · بريد ✓', reminderNote: 'يُرسل تذكير تلقائي لمن لم يُقرّ بالاستلام خلال 48 ساعة.',
         sumTitle: 'ملخص القضية', summary: 'تطالب شركة الأفق بمبلغ 23,000 د.ك متبقٍّ من عقد بقيمة 60,000 د.ك بعد سداد 37,000 د.ك. وتقرّ شركة المدى بما لا يتجاوز 11,000 د.ك.', sumNote: 'من إعداد الذكاء الاصطناعي · يمكنك تعديله أو إعادة توليده.',
         figures: [{ k: 'قيمة العقد', v: '60,000 د.ك', s: 'صحيفة الدعوى' }, { k: 'المدفوع', v: '37,000 د.ك', s: 'كشف الحساب' }, { k: 'المطالب به', v: '23,000 د.ك', s: 'صحيفة الدعوى' }, { k: 'يقرّ به المدّعى عليه', v: '11,000 د.ك', s: 'مذكرة الدفاع' }],
@@ -1288,6 +1313,12 @@ class Component extends DCLogic {
         greetM: 'صباح الخير يا ', greetE: 'مساء الخير يا ', ago: 'الآن',
         signed: 'موقّع منك', aiDraft: 'مسودة آلية', signBtn: 'توقيع القسم', unsignBtn: 'إلغاء التوقيع', section: 'القسم ', of: ' من 7', signedA: 'وُقّع ', signedB: ' من 7',
         rsOpen: 'حُفظ تلقائياً', rsLocked: 'رُفع لرئيس القسم · مقفل', rsNotes: 'مفتوح لملاحظات رئيس القسم', rsFinal: 'معتمد',
+        confirmSlot: 'تأكيد الموعد وإرسال الإشعار', changeSlot: 'تغيير الموعد', autoNotify: 'عند التأكيد يرسل النظام الإشعار وطلب المستندات بالرسائل النصية والبريد الإلكتروني والبوابة تلقائياً.',
+        infoCheck: 'اكتمال المعلومات: السجل المعتمد وملف القضية والملفات المهنية والإجازات وإقرارات التعارض متوفرة', moreEx: 'عرض خبراء آخرين مؤهلين (2)', lessEx: 'إخفاء الخبراء الآخرين', moreExNote: 'خارج أفضل ثلاثة. لاختيار أحدهم، اختر خبيراً من القائمة وسجّل سبب التجاوز.',
+        postBtn: 'تأجيل الجلسة', postTitle: 'تأجيل الجلسة', postReasonL: 'سبب التأجيل', postReasons: ['طلب من المدّعى عليه لتقديم مستندات', 'تعذّر حضور أحد الطرفين', 'انشغال الخبير بجلسة أخرى'], postConfirm: 'تسجيل التأجيل وإعادة الإخطار', postCancel: 'إلغاء', postLogTitle: 'التأجيلات', postNone: 'لا تأجيلات', postMoved: 'نُقلت إلى ',
+        paperTitle: 'مستندات ورقية مستلمة عند الاستقبال', paperItem: 'محاضر التسليم الأصلية · 6 صفحات · من طلال', paperWhy: 'قدّم المدّعى عليه المحاضر ورقياً. تُمسح عند الاستقبال ويُفحص وضوح كل صفحة ثم يُعاد الأصل.', paperBtn: 'مسح وفحص وإعادة الأصل', paperDone: 'مُسحت 6 من 6 صفحات · اجتازت فحص الوضوح · رُبطت بالمهمة 5 · أُعيد الأصل إلى طلال بإيصال موقّع إلكترونياً', paperReg: 'محاضر التسليم (أصل ورقي ممسوح)', paperStatus: 'ممسوح · أُعيد الأصل',
+        mobileTitle: 'التسجيل من الجوال', mobileGps: 'الموقع: 29.3497° ش، 47.9281° ق · منطقة الشويخ الصناعية', mobilePhotos: ['إشعار الدائن الأصلي', 'سجل الاستلام', 'البضاعة المرتجعة'], mobileNote: 'تُرفق الصور والموقع ووقت الزيارة بمحضر الزيارة تلقائياً.',
+        revSumTitle: 'ملخص الملف بالذكاء الاصطناعي', revSum: 'يجيب التقرير عن مهام المحكمة السبع، ويقدّم أرصدة بديلة بين 11,000 و23,000 د.ك حسب البنود المتنازع عليها. عُقدت جلسة واحدة عبر Teams وزيارة للمستودع، ووقّع الطرفان المحضر. تُرك استحقاق خصم التأخير لتقدير المحكمة.',
         intCal: 'التقويم متزامن', intTeams: 'روابط الاجتماعات والتفريغ النصي', intSynced: 'متصل · آخر مزامنة قبل دقيقة', intNewMtg: 'اجتماع جديد',
         addPerson: 'إضافة', dirSearch: 'ابحث بالاسم أو الصفة', dirSource: 'دليل مستخدمي الوزارة · Microsoft Entra ID', dirNone: 'لا نتائج', dirAdd: 'إضافة', dirAdded: 'مضاف', removeCal: 'إزالة تقويم ',
         whyTag: 'سبب الترشيح', whyCols: ['العامل', 'الدليل', 'الوزن', 'الدرجة'], whyFormula: 'الدرجة الكلية = مجموع (الدرجة × الوزن). لا يدخل في الترتيب الجنس أو الجنسية أو العمر.',
@@ -1304,7 +1335,7 @@ class Component extends DCLogic {
         servicesTitle: 'خدمات الأطراف', servicesSub: 'من دليل خدمات الإدارة العامة للخبراء',
         services: [{ t: 'طلب تأجيل موعد جلسة لدى الخبير', d: 'مع ذكر السبب، ويُبلَّغ الطرف الآخر' }, { t: 'طلب تعجيل موعد الجلسة', d: 'يُعرض على الخبير ورئيس القسم' }, { t: 'طلب تغيير الخبير المباشر', d: 'يُقرره رئيس القسم مع سجل الأسباب' }, { t: 'طلب صورة من تقرير أو مستندات', d: 'من الملف الفرعي للقضية' }, { t: 'تقديم شكوى على أعمال الخبرة', d: 'تُحال إلى التفتيش الفني' }],
         feesTitle: 'رسوم أعمال الخبرة', feesSub: 'وفق جدول الرسوم الوزاري النافذ من 1 يوليو 2025', feeItem: 'البند', feeBasis: 'الأساس', feeAmt: 'المبلغ', feesEmpty: 'تُحتسب الرسوم مع انعقاد الجلسات والمعاينات وإيداع التقرير.',
-        newMeeting: 'اجتماع Teams جديد', aiFoundTitle: 'أوقات متاحة للجميع', aiFoundA: 'وجد الذكاء الاصطناعي ', aiFoundB: ' أوقات يتاح فيها محمود وأحمد وطلال هذا الأسبوع، أقربها ',
+        newMeeting: 'اجتماع Teams جديد', aiFoundTitle: 'موعد الجلسة المقترح', aiFoundA: 'راجع الذكاء الاصطناعي تقويمات Outlook ووجد ', aiFoundB: ' أوقات يتاح فيها محمود وأحمد وطلال، ويقترح أولها: ',
         bookingSentTag: 'أُرسلت صفحة الحجز · بانتظار الطرفين', bookingSentText: 'أُرسل رابط الحجز إلى أحمد وطلال عبر البريد والرسائل النصية والبوابة. يُحجز الاجتماع تلقائياً على أقرب وقت يناسب الطرفين.', remind: 'إرسال تذكير', offeredTimes: 'الأوقات المعروضة', bookingRule: 'تُعرض أوقات انشغالك مبدئياً في تقويمك حتى يكتمل الحجز.',
         discard: 'تجاهل', teamsMeetingToggle: 'اجتماع Teams', showAsBusy: 'الإظهار كـ: مشغول', reminder15: 'تذكير: قبل 15 دقيقة', responseOpts: 'خيارات الرد',
         tabEvent: 'الحدث', tabSched: 'مساعد الجدولة', mtgTitle: 'العنوان', required: 'مطلوب', optional: 'اختياري', external: 'خارجي', date: 'التاريخ', start: 'البداية', tz: 'توقيت الكويت (GMT+3)',
@@ -1327,7 +1358,7 @@ class Component extends DCLogic {
         ivFrom: 'من', ivTo: 'إلى', ivOpt: 'اختياري', ivWhen: 'الموعد', ivWhere: 'المكان',
         demoEnv: 'بيئة العرض', page1: 'صفحة 1', docHeaderL: 'دولة الكويت · المحكمة الكلية · الدائرة التجارية', fictional: 'مادة قضية خيالية أُعدّت للعرض التوضيحي.', aiChecked: 'دقّقها الذكاء الاصطناعي', showInDoc: 'عرض في المستند',
         dashSub: 'الإدارة العامة للخبراء · كل المحافظات', live: 'مباشر', slaTitle: 'الالتزام بالمهلة', slaSub: 'آخر 8 أسابيع', slaLegend: 'نسبة القضايا المنجزة في موعدها', slaTarget: 'الهدف 90%',
-        routingTitle: 'التوجيه الذكي', routingAria: '92% من القضايا وُجّهت آلياً و8% راجعها نائب الرئيس', autoShort: 'آلياً', autoRoutedL: 'وُجّهت آلياً بثقة عالية', reviewedL: 'راجعها نائب الرئيس',
+        routingTitle: 'التوجيه الذكي', routingAria: '92% من القضايا وُجّهت آلياً و8% راجعها نائب رئيس الإدارة', autoShort: 'آلياً', autoRoutedL: 'وُجّهت آلياً بثقة عالية', reviewedL: 'راجعها نائب رئيس الإدارة',
         byStage: 'القضايا حسب المرحلة', workload: 'عبء عمل خبراء محاسبة العاصمة', workloadSub: 'الحد الأقصى 10 قضايا',
         c360Empty: 'يظهر ملف القضية 360 بعد تسجيل الإحالة.', finTitle: 'الموقف المالي', finRange: 'الرصيد المحتمل: 23,000 ← 11,000 د.ك', finAria: 'عقد بقيمة 60,000 د.ك: مدفوع 37,000، غير متنازع عليه 11,000، ومتنازع عليه 12,000 موزعة على ثلاثة بنود',
         keyDates: 'تواريخ رئيسية', tasksMatrix: 'مهام المحكمة والأدلة', tasksMatrixSub: 'تتحدّث مع كل مستند واستنتاج', colTaskName: 'المهمة', colEvidence: 'الأدلة', colConclusion: 'الاستنتاج',
@@ -1340,7 +1371,7 @@ class Component extends DCLogic {
       en: {
         brand: 'Experts Platform', search: 'Search', searchPh: 'Search by case number, party or document', viewAs: 'View as', switchTitle: 'Switch person (demo environment)',
         otherCode: 'ar', other: 'ع', navAria: 'Navigation', helpTitle: 'AI suggests, you decide', helpText: 'Every AI suggestion is labelled with its source, and every decision is logged.', close: 'Close',
-        caseAria: 'Case details', caseNo: 'Case 2026-00147', parties: 'Al Ufuq Supplies Co. v. Al Mada Services Co.', spec: 'Accounting', gov: 'Capital Governorate', court: 'Court of First Instance · Commercial Circuit', stagesAria: 'Case stages',
+        caseAria: 'Case details', caseNo: 'Case 2026-00147', parties: 'Al Ufuq Supplies Co. v. Al Mada Services Co.', spec: 'Accounting', gov: 'Capital Governorate', court: 'Court, Commercial Division', stagesAria: 'Case stages',
         stageTitles: ['Referral', 'Routing', 'Assignment', 'Review and schedule', 'Proceedings and evidence', 'Expert report', 'Review and approval', 'Court dispatch'],
         newTitle: 'New referral to the General Department of Experts', newSub: 'Upload the case files; AI reads them and fills in the referral for you to check.',
         regTitle: 'Referral sent; Case 2026-00147 registered', regText: 'Status: Referred. It was routed automatically to the Capital accounting section; follow every update in Court cases.', toCourtCases: 'Court cases',
@@ -1348,7 +1379,7 @@ class Component extends DCLogic {
         courtDocs: 'Court documents', courtDocsSub: 'Main case pack · 6 files', dropText: 'Drag files here or upload from your computer', uploadCourt: 'Upload case files (6)', dropHint: 'PDF or scanned paper documents',
         colDoc: 'Document', colType: 'Type', colAi: 'AI reading', readOk: 'Read', draftSaved: 'The draft saves automatically', continue: 'Continue',
         caseDetails: 'Case details', aiFilled: 'Filled by AI · please check',
-        refFields: [{ l: 'Claimant', v: 'Al Ufuq Supplies Co.', s: 'Statement of claim' }, { l: 'Defendant', v: 'Al Mada Services Co.', s: 'Statement of claim' }, { l: 'Amount claimed (KWD)', v: '23,000.000', s: 'Statement of claim' }, { l: 'Court and circuit', v: 'Court of First Instance · Commercial Circuit', s: 'Preliminary judgment' }, { l: 'Governorate', v: 'Capital', s: 'Case description and details' }, { l: 'Contract', v: 'SUP-2025-01 · 12 Jan 2025', s: 'Statement of claim' }],
+        refFields: [{ l: 'Claimant', v: 'Al Ufuq Supplies Co.', s: 'Statement of claim' }, { l: 'Defendant', v: 'Al Mada Services Co.', s: 'Statement of claim' }, { l: 'Amount claimed (KWD)', v: '23,000.000', s: 'Statement of claim' }, { l: 'Court and circuit', v: 'Court, Commercial Division', s: 'Preliminary judgment' }, { l: 'Governorate', v: 'Capital', s: 'Case description and details' }, { l: 'Contract', v: 'SUP-2025-01 · 12 Jan 2025', s: 'Statement of claim' }],
         deadline: "Deadline for the expert's report *", dlHelp: "The judgment date isn't stated in the files, so this was left empty. Enter it manually.", dlErr: 'Required before you continue.', dlOk: 'Entered manually; this is logged.',
         tasksTitle: "Expert's tasks as set out in the preliminary judgment",
         tasks: ['Examine the contractual relationship', 'Examine accounts and payments', 'Verify the disputed transfer (KWD 6,000)', 'Examine returns (KWD 4,000)', 'Examine delay and deductions (KWD 2,000)', 'Prepare the final reconciliation with alternative balances', 'State the points of difference and missing documents'],
@@ -1356,14 +1387,14 @@ class Component extends DCLogic {
         back: 'Back', toReview: 'Continue to review', reviewTitle: 'Check the referral before sending',
         declare: 'I have checked the AI-filled details and the referral matches the preliminary judgment.', sendRef: 'Send referral',
         rk: ['Claimant', 'Defendant', 'Amount claimed', 'Court', 'Deadline', "Expert's tasks", 'Documents', 'Missing documents', 'Expert deposit'],
-        rv: ['Al Ufuq Supplies Co.', 'Al Mada Services Co.', 'KWD 23,000', 'Court of First Instance · Commercial Circuit', '', '7 tasks', '6 documents', '4 (to be requested from the parties)', 'Placed · verified by the collections system (Art. 4)'],
-        courtCases: 'Court cases', courtCasesSub: 'Cases referred by the Commercial Circuit to the General Department of Experts.', colCase: 'Case', colParties: 'Parties', colStatus: 'Status', colUpdated: 'Last update',
+        rv: ['Al Ufuq Supplies Co.', 'Al Mada Services Co.', 'KWD 23,000', 'Court, Commercial Division', '', '7 tasks', '6 documents', '4 (to be requested from the parties)', 'Placed · verified by the collections system (Art. 4)'],
+        courtCases: 'Court cases', courtCasesSub: 'Cases referred by the Commercial Division to the General Department of Experts.', colCase: 'Case', colParties: 'Parties', colStatus: 'Status', colUpdated: 'Last update',
         receivedTitle: "Expert report e-file", download: 'Download', confirmReceiptNote: 'Opening it is recorded in the audit trail.', confirmReceipt: 'Open report and confirm',
         dashTitle: 'Dashboard', deptCases: 'Department cases', liveNote: 'Updates live with every step', colStage: 'Stage', colOwner: 'Owner', colSla: 'SLA',
-        routeTitle: 'Smart routing', routeSub: 'Cases are routed automatically. Only low-confidence cases go to the Deputy President.', routeEmpty: 'No routing decisions yet. The case appears here as soon as the Court sends the referral.',
+        routeTitle: 'Smart routing', routeSub: 'Cases are routed automatically. Only low-confidence cases go to the Deputy Head.', routeEmpty: 'No routing decisions yet. The case appears here as soon as the Court sends the referral.',
         autoRouted: 'Auto-routed · no review needed', govLabel: 'Governorate', govCapital: 'Capital', govWhy: 'From the case location by a fixed rule, not by AI', rule: 'Rule',
         specLabel: 'Specialty', eng: 'Engineering', wordsLabel: "Words from the Court's tasks it relied on:", words: ['accounts', 'payments', 'transfer', 'returns', 'deduction'],
-        queueLabel: 'Queue', queue: 'Capital · Accounting Section · Hamad', routeNote: "Confidence is high, so the case didn't go to the Deputy President. The model output is kept in the audit trail.",
+        queueLabel: 'Queue', queue: 'Capital · Accounting Section · Hamad', routeNote: "Confidence is high, so the case didn't go to the Deputy Head. The model output is kept in the audit trail.",
         assignTitle: 'Assign an expert', assignSub: 'AI suggestions appear automatically when the case reaches the section.', assignEmpty: 'No cases waiting for assignment.',
         eligible: 'Eligible experts · Capital accounting', rankedAi: 'Ranked by AI', overrideReason: 'Reason for choosing someone other than the suggestion *', overrideHelp: "Kept next to AI's suggestion.",
         slaNote: 'The SLA starts when you confirm, and the expert is notified at once.', assignBtn: 'Assign ',
@@ -1371,13 +1402,13 @@ class Component extends DCLogic {
         rulesTitle: 'Eligibility rules', rules: ['Expert deposit placed (Art. 4)', 'Not suspended or on leave', 'Fewer than 10 active cases', 'No link to either party', 'Grade fit between 70% and 85%', 'Ranked by similar accepted cases, workload, rotation'],
         assignedNote: 'The SLA has started. The case comes back to you for review once the expert submits the report.', assignedA: 'Assigned to ', acceptWait: 'Waiting for the expert to accept', acceptOk: 'Expert accepted the case',
         reviewHTitle: 'Report review', reviewHSub: "You add non-binding notes; you can't edit the report text.", reviewEmpty: 'No reports waiting for your review.',
-        precheck: 'Automatic pre-check', auto: 'Automatic', gapExplained: "Expert's explanation: the original is inspected on the warehouse visit, and the item is listed as an open point in section 7. You can proceed.",
+        precheck: 'Automatic pre-check', auto: 'Automatic', gapExplained: "Expert's explanation: the original is held at the warehouse and is attached after the visit; the item is listed as an open point in section 7. You can proceed.",
         notesTitle: 'Your notes on the report', nonBinding: 'Non-binding', noEditNote: "Notes go to the expert, who applies the ones he agrees with. You can't edit the text.", noNotes: 'No notes · send to Controller', sendNotes: 'Send notes to the expert',
         hamadDoneA: 'Notes sent to the expert', hamadDoneB: 'Report sent to the Controller with no notes',
         noAssignment: 'No cases are assigned to you right now.', newAssignment: 'New assignment', fromHamad: 'From Hamad · Section Head', conflictNote: 'If you have a conflict of interest with either party, declare it instead of accepting and the case returns to the Section Head.', slaStarted: 'The SLA started at assignment', acceptCase: 'Accept the case',
         schTitle: 'Schedule the hearing · Scheduling Assistant', week: '13 – 17 December 2026', gridAria: 'Availability', dayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'], month: 'December',
         aiFirst: 'First slot free for everyone', modeLabel: 'Hearing mode', inPerson: 'In person', video: 'Video call', locP: 'Location', locPV: 'General Department of Experts · hearing room', locV: 'Link', locVV: 'Sent with the notice',
-        requestTitle: 'Document request attached to the notice', requests: ['Contract', 'Bank advice', 'Payment evidence', 'Return notes', 'Credit note', 'Delivery minutes'], requestNote: 'Built from the gaps found at referral', channelsNote: 'The invite goes out from Outlook with a Teams link; the notice also reaches the portal and SMS.', sendNotice: 'Send Outlook and Teams invite',
+        requestTitle: 'Document request attached to the notice', requests: ['Contract', 'Bank advice', 'Payment evidence', 'Return notes', 'Credit note', 'Delivery minutes'], requestNote: 'Built from the gaps found at referral', channelsNote: 'The invite goes out from Outlook with a Teams link; the notice also goes out by SMS, e-mail and the portal.', sendNotice: 'Send Outlook and Teams invite',
         hearingSet: 'Hearing scheduled', colParty: 'Party', colChannels: 'Channels', colAck: 'Acknowledgment', colDocs: 'Documents', delivered3: 'Portal · SMS · e-mail ✓', reminderNote: "Anyone who hasn't acknowledged within 48 hours gets an automatic reminder.",
         sumTitle: 'Case summary', summary: 'Al Ufuq claims KWD 23,000 still owed on a KWD 60,000 contract after KWD 37,000 was paid. Al Mada accepts no more than KWD 11,000.', sumNote: 'AI-generated · you can edit or regenerate it.',
         figures: [{ k: 'Contract value', v: 'KWD 60,000', s: 'Statement of claim' }, { k: 'Paid', v: 'KWD 37,000', s: 'Statement of account' }, { k: 'Claimed', v: 'KWD 23,000', s: 'Statement of claim' }, { k: 'Defendant accepts', v: 'KWD 11,000', s: 'Defence memorandum' }],
@@ -1402,7 +1433,7 @@ class Component extends DCLogic {
         approveTitle: 'Approvals', approveSub: 'Final signature before the report goes to the Court.', approveEmpty: 'No reports waiting for your approval.', package: 'Approval package · Case 2026-00147', readySign: 'Ready to sign',
         duty: "You aren't the expert or Section Head on this case, so you can approve it.", returnBtn: 'Return with reason', approveBtn: 'Approve and e-sign',
         signedBy: 'Approved by Yousef by e-signature', riskTitle: 'Quality risk', riskLow: 'Low · not selected for inspection', riskWhy: 'KWD 23,000 · low to medium complexity · no past returns for the expert', dispatchTitle: 'Dispatch to the Court', fullyAuto: 'Fully automatic',
-        dsp: [['Approvals cleared', "Controller's signature present · no inspection"], ['E-file gathered', 'Report, minutes and evidence register'], ['Completeness check', 'All documents and signatures present'], ['Sealed', 'Contents list written to the audit trail'], ['Sent to the Court', 'Commercial Circuit · Court portal'], ['Receipt logged', 'Both parties told: report submitted to the Court']],
+        dsp: [['Approvals cleared', "Controller's signature present · no inspection"], ['E-file gathered', 'Report, minutes and evidence register'], ['Completeness check', 'All documents and signatures present'], ['Sealed', 'Contents list written to the audit trail'], ['Sent to the Court', 'Commercial Division · Court portal'], ['Receipt logged', 'Both parties told: report submitted to the Court']],
         auditTitle: 'Audit trail · Case 2026-00147', auditSub: 'Every AI suggestion, human decision and signature, in time order.', exportCsv: 'Export CSV', auditEmpty: 'No entries yet. They start with the first action on the case.',
         auditCols: ['Time', 'Stage', 'Actor', 'Action', 'Detail'], immutable: 'No one, including administrators, can edit or delete an entry.', af: ['All', 'People', 'AI', 'System'],
         guideAria: 'Demo guide', guide: 'DEMO GUIDE', reset: 'Reset demo', go: 'Go to ', done: 'Journey complete. Review the full audit trail as Bader.',
@@ -1412,6 +1443,12 @@ class Component extends DCLogic {
         greetM: 'Good morning, ', greetE: 'Good afternoon, ', ago: 'now',
         signed: 'Signed by you', aiDraft: 'AI draft', signBtn: 'Sign section', unsignBtn: 'Clear signature', section: 'Section ', of: ' of 7', signedA: '', signedB: ' of 7 signed',
         rsOpen: 'Saved automatically', rsLocked: 'Submitted to Section Head · locked', rsNotes: "Open for the Section Head's notes", rsFinal: 'Approved',
+        confirmSlot: 'Confirm and send notice', changeSlot: 'Change time', autoNotify: 'When you confirm, the system sends the notice and document request by SMS, e-mail and portal automatically.',
+        infoCheck: 'Information complete: approved registry, case file, expert profiles, leave calendars and conflict declarations all available', moreEx: 'Show other eligible experts (2)', lessEx: 'Hide other experts', moreExNote: 'Outside the top three. To choose one, override and record a reason.',
+        postBtn: 'Postpone session', postTitle: 'Postpone the session', postReasonL: 'Reason for postponement', postReasons: ['Defendant asked for time to submit documents', 'A party cannot attend', 'Expert has a conflicting session'], postConfirm: 'Log postponement and re-notify', postCancel: 'Cancel', postLogTitle: 'Postponements', postNone: 'No postponements', postMoved: 'Moved to ',
+        paperTitle: 'Paper documents received at intake', paperItem: 'Original delivery minutes · 6 pages · from Talal', paperWhy: 'The defendant submitted the minutes on paper. They are scanned at intake, each page is checked for legibility, and the original is returned.', paperBtn: 'Scan, check and return original', paperDone: 'Scanned 6 of 6 pages · legibility check passed · linked to task 5 · original returned to Talal against an e-signed receipt', paperReg: 'Delivery minutes (scanned paper original)', paperStatus: 'Scanned · original returned',
+        mobileTitle: 'Captured on mobile', mobileGps: 'Location: 29.3497° N, 47.9281° E · Shuwaikh Industrial Area', mobilePhotos: ['Original credit note', 'Receiving log', 'Returned goods'], mobileNote: 'Photos, location and visit time attach to the visit minutes automatically.',
+        revSumTitle: 'AI summary of the file', revSum: 'The report answers all seven Court tasks and gives alternative balances from KWD 11,000 to KWD 23,000 depending on the disputed items. One session was held on Teams, the warehouse was visited, and both parties signed the minutes. Entitlement to the delay deduction is left to the Court.',
         intCal: 'Calendar synced', intTeams: 'Meeting links and transcripts', intSynced: 'Connected · synced 1 min ago', intNewMtg: 'New meeting',
         addPerson: 'Add', dirSearch: 'Search by name or role', dirSource: 'Ministry user directory · Microsoft Entra ID', dirNone: 'No results', dirAdd: 'Add', dirAdded: 'Added', removeCal: 'Remove calendar of ',
         whyTag: 'Why this expert', whyCols: ['Factor', 'Evidence', 'Weight', 'Score'], whyFormula: 'Overall score = sum of (score × weight). Gender, nationality and age play no part in the ranking.',
@@ -1428,7 +1465,7 @@ class Component extends DCLogic {
         servicesTitle: 'Party services', servicesSub: 'From the General Department of Experts services guide',
         services: [{ t: 'Request to postpone a session with the expert', d: 'State the reason; the other party is notified' }, { t: 'Request to bring the session forward', d: 'Goes to the expert and Section Head' }, { t: 'Request to change the direct expert', d: 'Decided by the Section Head, reasons logged' }, { t: 'Request a copy of a report or documents', d: 'From the case sub-file' }, { t: 'Complaint about expert work', d: 'Referred to Technical Inspection' }],
         feesTitle: 'Expert work fees', feesSub: 'Per the ministerial fee schedule in force since 1 July 2025', feeItem: 'Item', feeBasis: 'Basis', feeAmt: 'Amount', feesEmpty: 'Fees accrue as sessions, inspections and the report filing happen.',
-        newMeeting: 'New Teams meeting', aiFoundTitle: 'Times free for everyone', aiFoundA: 'AI found ', aiFoundB: ' times this week when Mahmoud, Ahmad and Talal are all free; the earliest is ',
+        newMeeting: 'New Teams meeting', aiFoundTitle: 'Proposed hearing slot', aiFoundA: 'AI checked the Outlook calendars and found ', aiFoundB: ' times when Mahmoud, Ahmad and Talal are all free. It proposes the first: ',
         bookingSentTag: 'Booking page sent · waiting for both parties', bookingSentText: 'The booking link went to Ahmad and Talal by e-mail, SMS and the portal. The meeting is booked automatically on the earliest time that suits both.', remind: 'Send reminder', offeredTimes: 'Offered times', bookingRule: 'Offered times are held as tentative in your calendar until the booking completes.',
         discard: 'Discard', teamsMeetingToggle: 'Teams meeting', showAsBusy: 'Show as: Busy', reminder15: 'Reminder: 15 minutes before', responseOpts: 'Response options',
         tabEvent: 'Event', tabSched: 'Scheduling Assistant', mtgTitle: 'Title', required: 'Required', optional: 'Optional', external: 'External', date: 'Date', start: 'Start', tz: 'Kuwait time (GMT+3)',
@@ -1449,9 +1486,9 @@ class Component extends DCLogic {
         teamsHead: 'Microsoft Teams meeting', join: 'Join the meeting now', meetingId: 'Meeting ID: 431 662 870 912 · Passcode: Xp7Rk2', attach: 'Document request · Case 2026-00147.pdf',
         sentBanner: 'Invite sent from Outlook; Teams meeting created', joinBtn: 'Join in Teams', addOutlook: 'Add to Outlook calendar', colResponse: 'Outlook response', rAcc: 'Accepted', rTent: 'Tentative', rWait: 'Awaiting reply',
         ivFrom: 'From', ivTo: 'To', ivOpt: 'Optional', ivWhen: 'When', ivWhere: 'Where',
-        demoEnv: 'Demo environment', page1: 'Page 1', docHeaderL: 'State of Kuwait · Court of First Instance · Commercial Circuit', fictional: 'Fictional case material prepared for the demo.', aiChecked: 'Checked by AI', showInDoc: 'Show in document',
+        demoEnv: 'Demo environment', page1: 'Page 1', docHeaderL: 'State of Kuwait · Court, Commercial Division', fictional: 'Fictional case material prepared for the demo.', aiChecked: 'Checked by AI', showInDoc: 'Show in document',
         dashSub: 'General Department of Experts · all governorates', live: 'Live', slaTitle: 'SLA compliance', slaSub: 'Last 8 weeks', slaLegend: 'Cases delivered on time', slaTarget: 'Target 90%',
-        routingTitle: 'Smart routing', routingAria: '92% of cases routed automatically, 8% reviewed by the Deputy President', autoShort: 'automatic', autoRoutedL: 'Auto-routed at high confidence', reviewedL: 'Reviewed by the Deputy President',
+        routingTitle: 'Smart routing', routingAria: '92% of cases routed automatically, 8% reviewed by the Deputy Head', autoShort: 'automatic', autoRoutedL: 'Auto-routed at high confidence', reviewedL: 'Reviewed by the Deputy Head',
         byStage: 'Cases by stage', workload: 'Capital accounting expert workload', workloadSub: 'Cap: 10 cases',
         c360Empty: 'Case 360 appears once the referral is registered.', finTitle: 'Financial position', finRange: 'Possible balance: KWD 23,000 → 11,000', finAria: 'KWD 60,000 contract: 37,000 paid, 11,000 undisputed, 12,000 disputed across three items',
         keyDates: 'Key dates', tasksMatrix: 'Court tasks and evidence', tasksMatrixSub: 'Updates with every document and conclusion', colTaskName: 'Task', colEvidence: 'Evidence', colConclusion: 'Conclusion',
@@ -1466,14 +1503,14 @@ class Component extends DCLogic {
 
     /* ---------- people ---------- */
     var P = {
-      nouf: { i: ['ن', 'N'], name: ['نوف', 'Nouf'], role: ['موظفة المحكمة · الدائرة التجارية', 'Court employee · Commercial Circuit'], portal: ['بوابة المحكمة', 'Court portal'], views: [['c-new', 'إحالة جديدة', 'New referral'], ['c-cases', 'قضايا المحكمة', 'Court cases']] },
-      abdullah: { i: ['ع', 'A'], name: ['عبدالله', 'Abdullah'], role: ['نائب الرئيس لشئون خبراء العاصمة', 'Deputy President, Capital Experts Affairs'], portal: ['الإدارة العامة للخبراء', 'General Department of Experts'], views: [['a-dash', 'لوحة المتابعة', 'Dashboard'], ['case360', 'ملف القضية 360', 'Case 360'], ['a-route', 'التوجيه الذكي', 'Smart routing']] },
+      nouf: { i: ['ن', 'N'], name: ['نوف', 'Nouf'], role: ['موظفة المحكمة · الدائرة التجارية', 'Court employee · Commercial Division'], portal: ['بوابة المحكمة', 'Court portal'], views: [['c-new', 'إحالة جديدة', 'New referral'], ['c-cases', 'قضايا المحكمة', 'Court cases']] },
+      abdullah: { i: ['ع', 'A'], name: ['عبدالله', 'Abdullah'], role: ['نائب رئيس الإدارة · محافظة العاصمة', 'Deputy Head, Capital Governorate'], portal: ['الإدارة العامة للخبراء', 'General Department of Experts'], views: [['a-route', 'التوجيه الذكي', 'Smart routing'], ['case360', 'ملف القضية 360', 'Case 360']] },
       hamad: { i: ['ح', 'H'], name: ['حمد', 'Hamad'], role: ['رئيس قسم المحاسبة', 'Section Head, Accounting'], portal: ['الإدارة العامة للخبراء', 'General Department of Experts'], views: [['case360', 'ملف القضية 360', 'Case 360'], ['h-assign', 'تعيين خبير', 'Assign expert'], ['h-review', 'مراجعة التقارير', 'Report review']] },
       mahmoud: { i: ['م', 'M'], name: ['محمود', 'Mahmoud'], role: ['خبير محاسبة · CPA', 'Accounting expert · CPA'], portal: ['الإدارة العامة للخبراء', 'General Department of Experts'], views: [['case360', 'ملف القضية 360', 'Case 360'], ['m-summary', 'الملخص والجلسة', 'Summary and hearing'], ['m-minutes', 'محضر الجلسة', 'Hearing minutes'], ['m-evidence', 'الأدلة والزيارة', 'Evidence and visit'], ['m-report', 'التقرير', 'Report']] },
       ahmad: { i: ['أ', 'A'], name: ['أحمد', 'Ahmad'], role: ['محامي شركة الأفق للتوريدات', 'Lawyer, Al Ufuq Supplies'], portal: ['بوابة الأطراف', 'Parties portal'], views: [['p', 'قضيتي', 'My case']] },
       talal: { i: ['ط', 'T'], name: ['طلال', 'Talal'], role: ['محامي شركة المدى للخدمات', 'Lawyer, Al Mada Services'], portal: ['بوابة الأطراف', 'Parties portal'], views: [['p', 'قضيتي', 'My case']] },
       yousef: { i: ['ي', 'Y'], name: ['يوسف', 'Yousef'], role: ['مراقب قسم المحاسبة', 'Accounting Controller'], portal: ['الإدارة العامة للخبراء', 'General Department of Experts'], views: [['y-approve', 'الاعتمادات', 'Approvals'], ['case360', 'ملف القضية 360', 'Case 360']] },
-      bader: { i: ['ب', 'B'], name: ['بدر', 'Bader'], role: ['التدقيق', 'Audit'], portal: ['الإدارة العامة للخبراء', 'General Department of Experts'], views: [['b-audit', 'سجل التدقيق', 'Audit trail'], ['case360', 'ملف القضية 360', 'Case 360']] }
+      bader: { i: ['ب', 'B'], name: ['بدر', 'Bader'], role: ['رئيس الإدارة العامة للخبراء', 'Head of the General Department of Experts'], portal: ['الإدارة العامة للخبراء', 'General Department of Experts'], views: [['a-dash', 'لوحة المتابعة', 'Dashboard'], ['b-audit', 'سجل التدقيق', 'Audit trail'], ['case360', 'ملف القضية 360', 'Case 360']] }
     };
     var order = ['nouf', 'abdullah', 'hamad', 'mahmoud', 'ahmad', 'talal', 'yousef', 'bader'];
     var expName = { A: ['محمود', 'Mahmoud'], B: ['سارة', 'Sarah'], C: ['فيصل', 'Faisal'] };
@@ -1488,7 +1525,7 @@ class Component extends DCLogic {
       nouf: { 'c-new': !st.registered, 'c-cases': st.delivered && !st.courtOpened },
       abdullah: {},
       hamad: { 'h-assign': st.registered && !st.assigned, 'h-review': st.reportSubmitted && !st.hamadDone },
-      mahmoud: { 'm-summary': !!st.assigned && (!st.accepted || (!st.noticeSent && !st.bookingSent)), 'm-minutes': st.noticeSent && st.ack.ahmad && st.ack.talal && !st.minutesSigned, 'm-evidence': st.noticeSent && ((st.up.ahmad && st.up.talal && !st.cmp) || (st.visit < 2)), 'm-report': (reportReady && !st.reportSubmitted) || notesPending },
+      mahmoud: { 'm-summary': !!st.assigned && (!st.accepted || (!st.noticeSent && !st.bookingSent)), 'm-minutes': st.noticeSent && st.ack.ahmad && st.ack.talal && !st.minutesSigned, 'm-evidence': st.noticeSent && ((st.up.ahmad && st.up.talal && !st.cmp) || (st.visit < 2) || !st.paper), 'm-report': (reportReady && !st.reportSubmitted) || notesPending },
       ahmad: { p: (st.bookingSent && !st.noticeSent && !st.bkDone.ahmad) || (st.noticeSent && !st.ack.ahmad) || (st.minutesSigned && !(st.msign.ahmad && st.up.ahmad)) },
       talal: { p: (st.bookingSent && !st.noticeSent && !st.bkDone.talal) || (st.noticeSent && !st.ack.talal) || (st.minutesSigned && !(st.msign.talal && st.up.talal)) },
       yousef: { 'y-approve': st.notesDone && !st.approved },
@@ -1503,7 +1540,7 @@ class Component extends DCLogic {
       [!st.registered, 'nouf', 'c-new', 'نوف ترفع ملفات القضية وتراجع ما عبّأه الذكاء الاصطناعي ثم تُرسل الإحالة.', 'Nouf uploads the case files, checks what AI filled in and sends the referral.'],
       [!st.assigned, 'hamad', 'h-assign', 'وُجّهت القضية آلياً. حمد يؤكد الخبير المقترح فتبدأ المهلة.', 'The case was routed automatically. Hamad confirms the suggested expert and the SLA starts.'],
       [!st.accepted, 'mahmoud', 'm-summary', 'محمود يقبل التكليف (أو يُفصح عن تعارض مصالح).', 'Mahmoud accepts the assignment (or declares a conflict).'],
-      [!st.noticeSent && !st.bookingSent, 'mahmoud', 'm-summary', 'محمود ينشئ اجتماع Teams من التقويم ويعرض أوقاتاً على الطرفين عبر صفحة حجز.', 'Mahmoud creates the Teams meeting from the calendar and offers times to the parties on a booking page.'],
+      [!st.noticeSent && !st.bookingSent, 'mahmoud', 'm-summary', 'اقترح الذكاء الاصطناعي أول موعد مشترك من تقويمات Outlook. محمود يؤكده فيُرسل الإشعار تلقائياً.', 'AI proposes the first common free slot from Outlook calendars. Mahmoud confirms it and the notice goes out automatically.'],
       [!st.noticeSent && !st.bkDone.ahmad, 'ahmad', 'p', 'أحمد يختار الأوقات المناسبة في صفحة الحجز.', 'Ahmad picks the times that suit him on the booking page.'],
       [!st.noticeSent && !st.bkDone.talal, 'talal', 'p', 'طلال يختار الأوقات المناسبة، فيُحجز الاجتماع ويُرسل رابط Teams تلقائياً.', 'Talal picks his times; the meeting is booked and the Teams link goes out automatically.'],
       [!st.ack.ahmad, 'ahmad', 'p', 'أحمد يقبل دعوة Teams في البوابة.', 'Ahmad accepts the Teams invite in the portal.'],
@@ -1513,6 +1550,7 @@ class Component extends DCLogic {
       [!(st.msign.ahmad && st.up.ahmad), 'ahmad', 'p', 'أحمد يوقّع المحضر ويرفع المستندات المطلوبة في الجلسة.', 'Ahmad signs the minutes and uploads the documents requested in the session.'],
       [!(st.msign.talal && st.up.talal), 'talal', 'p', 'طلال يوقّع المحضر ويرفع مستندات المدّعى عليه.', "Talal signs the minutes and uploads the defendant's documents."],
       [!st.cmp, 'mahmoud', 'm-evidence', 'محمود يراجع مقارنة التحويل 6,000 د.ك ويعتمدها.', 'Mahmoud reviews the KWD 6,000 transfer comparison and confirms it.'],
+      [!st.paper, 'mahmoud', 'm-evidence', 'قدّم طلال محاضر التسليم ورقياً. تُمسح عند الاستقبال وتُفحص ويُعاد الأصل.', 'Talal handed in the delivery minutes on paper. They are scanned at intake, checked and the original returned.'],
       [st.visit < 2, 'mahmoud', 'm-evidence', 'محمود يزور المستودع ويسجّل فحص الأصول.', 'Mahmoud visits the warehouse and records the original inspection.'],
       [!st.reportSubmitted, 'mahmoud', 'm-report', 'محمود يراجع الأقسام السبعة ويوقّعها ثم يرفع التقرير.', 'Mahmoud reviews and signs all seven sections, then submits the report.'],
       [!st.hamadDone, 'hamad', 'h-review', 'حمد يراجع نتيجة الفحص الآلي ويضيف ملاحظات غير ملزمة.', 'Hamad reviews the pre-check and adds non-binding notes.'],
@@ -1560,7 +1598,7 @@ class Component extends DCLogic {
       { k: ar ? 'المبلغ المطالب به' : 'Amount claimed', v: ar ? '23,000 د.ك' : 'KWD 23,000' },
       { k: ar ? 'الخبير' : 'Expert', v: st.assigned ? expName[st.assigned][I] : '—' },
       { k: ar ? 'الموعد النهائي' : 'Deadline', v: st.deadline || '—' },
-      { k: ar ? 'المهلة' : 'SLA', v: !st.assigned ? (ar ? 'تبدأ عند التعيين' : 'Starts at assignment') : st.delivered ? (ar ? 'أُنجزت ضمن 60 يوماً' : 'Met within 60 days') : (ar ? '60 يوماً من بدء المأمورية' : '60 days from start of work') }
+      { k: ar ? 'المهلة' : 'SLA', v: !st.assigned ? (ar ? 'تبدأ عند التعيين' : 'Starts at assignment') : st.delivered ? (ar ? 'أُنجزت ضمن 60 يوماً' : 'Met within 60 days') : (ar ? '60 يوماً من التعيين' : '60 days from assignment') }
     ];
 
     /* ---------- documents ---------- */
@@ -1571,6 +1609,7 @@ class Component extends DCLogic {
     var verify = function (k) { return k === 'o' ? (st.visit >= 2 ? [t.mVer, 'tag ok'] : [t.mOrig, 'tag wait']) : [t.mCopy, 'tag neu']; };
     var register = courtDocs.map(function (d) { return { name: d[I], from: ar ? 'المحكمة' : 'Court', task: taskLbl(d[2]), status: t.mCopy, cls: 'tag neu' }; });
     if (st.up.ahmad) ahmadDocs.forEach(function (d) { var vv = verify(d[3]); register.push({ name: d[I], from: ar ? 'المدّعي · أحمد' : 'Claimant · Ahmad', task: taskLbl(d[2]), status: vv[0], cls: vv[1] }); });
+    if (st.paper) register.push({ name: t.paperReg, from: ar ? 'المدّعى عليه · طلال' : 'Defendant · Talal', task: taskLbl(5), status: t.paperStatus, cls: 'tag ok' });
     if (st.up.talal) talalDocs.forEach(function (d) { var vv = verify(d[3]); register.push({ name: d[I], from: ar ? 'المدّعى عليه · طلال' : 'Defendant · Talal', task: taskLbl(d[2]), status: vv[0], cls: vv[1] }); });
 
     /* ---------- referral ---------- */
@@ -1617,19 +1656,24 @@ class Component extends DCLogic {
 
     /* ---------- assignment ---------- */
     var exData = [
-      ['A', ['م', 'M'], ['محمود', 'Mahmoud'], ['خبير محاسبة · CPA · 4 من 10 قضايا', 'Accounting expert · CPA · 4 of 10 cases'], 92, [['ثقة عالية', 'High confidence'], ['12 قضية مشابهة', '12 similar cases'], ['لم تُعَد أي قضية', 'None returned']], null],
+      ['A', ['م', 'M'], ['محمود', 'Mahmoud'], ['خبير محاسبة · CPA · 4 من 10 قضايا', 'Accounting expert · CPA · 4 of 10 cases'], 92, [['12 قضية مشابهة', '12 similar cases'], ['لم تُعَد أي قضية', 'None returned']], null],
       ['B', ['س', 'S'], ['سارة', 'Sarah'], ['خبيرة محاسبة · ACCA', 'Accounting expert · ACCA'], 85, [['ضمن ملاءمة الدرجة', 'Within grade fit'], ['متاحة', 'Available']], null],
       ['C', ['ف', 'F'], ['فيصل', 'Faisal'], ['خبير محاسبة · CMA', 'Accounting expert · CMA'], 78, [['ضمن ملاءمة الدرجة', 'Within grade fit']], ['في إجازة بعد 5 أسابيع', 'On leave in 5 weeks']]
     ];
+    var CONF = { A: [['عالية', 'High'], 'tag ok'], B: [['متوسطة', 'Medium'], 'tag info'], C: [['منخفضة', 'Low'], 'tag wait'] };
     var experts = exData.map(function (e, i) {
       var on = st.picked === e[0];
-      return { i: e[1][I], name: e[2][I], sub: e[3][I], score: e[4], on: on, bg: i === 0 ? '#e9d9a0' : '#dbe7f1', reasons: e[5].map(function (r) { return r[I]; }), warn: e[6] ? e[6][I] : false,
+      return { conf: (ar ? 'الثقة: ' : 'Confidence: ') + CONF[e[0]][0][I], confCls: CONF[e[0]][1], i: e[1][I], name: e[2][I], sub: e[3][I], score: e[4], on: on, bg: i === 0 ? '#e9d9a0' : '#dbe7f1', reasons: e[5].map(function (r) { return r[I]; }), warn: e[6] ? e[6][I] : false,
         pick: function () { set({ picked: e[0] }); },
         wrap: 'border-bottom:1px solid #f2f4f4;' + (on ? 'background:#f4f8fb;box-shadow:inset ' + (ar ? '-3px' : '3px') + ' 0 0 #0A4976' : ''),
         radio: 'flex:none;width:20px;height:20px;border-radius:9999px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid ' + (on ? '#0A4976' : '#c3ccce'),
         radioDot: 'width:10px;height:10px;border-radius:9999px;background:' + (on ? '#0A4976' : 'transparent'),
         bar: 'display:block;height:100%;border-radius:9999px;width:' + e[4] + '%;background:' + (i === 0 ? '#0A4976' : '#a9c3db') };
     });
+    var moreExperts = [
+      { i: ar ? 'هـ' : 'H', name: ar ? 'هدى' : 'Huda', sub: ar ? 'خبيرة محاسبة · CPA · 6 من 10 قضايا' : 'Accounting expert · CPA · 6 of 10 cases', score: 74, conf: (ar ? 'الثقة: ' : 'Confidence: ') + (ar ? 'منخفضة' : 'Low'), line: ar ? '4 قضايا توريد مشابهة فقط؛ خبرتها الأقوى في التصفيات' : 'Only 4 similar supply cases; strongest in liquidations' },
+      { i: ar ? 'ن' : 'N', name: ar ? 'ناصر' : 'Nasser', sub: ar ? 'خبير محاسبة · ACCA · 8 من 10 قضايا' : 'Accounting expert · ACCA · 8 of 10 cases', score: 71, conf: (ar ? 'الثقة: ' : 'Confidence: ') + (ar ? 'منخفضة' : 'Low'), line: ar ? 'عبء عمل مرتفع (8 من 10)' : 'Heavy workload (8 of 10)' }
+    ];
     var needReason = st.picked !== 'A';
     var cantAssign = needReason && !st.reason.trim();
 
@@ -1703,10 +1747,10 @@ class Component extends DCLogic {
     var DIR = [
       { id: 'hamad', i: ar ? 'ح' : 'H', name: ['حمد', 'Hamad'], role: ['رئيس قسم المحاسبة', 'Section Head, Accounting'], c: '#2f6fa3', bg: '#e4eef8', blocks: [[0, 12, 1], [1, 10, 2], [3, 9, 1], [4, 13, 1, true]] },
       { id: 'yousef', i: ar ? 'ي' : 'Y', name: ['يوسف', 'Yousef'], role: ['مراقب قسم المحاسبة', 'Accounting Controller'], c: '#8a6d1f', bg: '#f6efd8', blocks: [[1, 9, 1], [2, 13, 1], [4, 10, 2]] },
-      { id: 'abdullah', i: ar ? 'ع' : 'A', name: ['عبدالله', 'Abdullah'], role: ['نائب الرئيس لشئون خبراء العاصمة', 'Deputy President, Capital Experts Affairs'], c: '#a23b5b', bg: '#f8e7ed', blocks: [[0, 9, 2], [3, 13, 2]] },
+      { id: 'abdullah', i: ar ? 'ع' : 'A', name: ['عبدالله', 'Abdullah'], role: ['نائب رئيس الإدارة · محافظة العاصمة', 'Deputy Head, Capital Governorate'], c: '#a23b5b', bg: '#f8e7ed', blocks: [[0, 9, 2], [3, 13, 2]] },
       { id: 'sarah', i: ar ? 'س' : 'S', name: ['سارة', 'Sarah'], role: ['خبيرة محاسبة · ACCA', 'Accounting expert · ACCA'], c: '#3c7d3c', bg: '#e7f3e7', blocks: [[2, 9, 1], [3, 10, 2]] },
       { id: 'faisal', i: ar ? 'ف' : 'F', name: ['فيصل', 'Faisal'], role: ['خبير محاسبة · CMA', 'Accounting expert · CMA'], c: '#b25e00', bg: '#fbecdc', blocks: [[1, 12, 2], [4, 11, 1]] },
-      { id: 'nouf', i: ar ? 'ن' : 'N', name: ['نوف', 'Nouf'], role: ['المحكمة الكلية · الدائرة التجارية', 'Court of First Instance · Commercial Circuit'], c: '#5b5fc7', bg: '#ebebf8', blocks: [[0, 13, 1], [2, 14, 1]] },
+      { id: 'nouf', i: ar ? 'ن' : 'N', name: ['نوف', 'Nouf'], role: ['المحكمة · الدائرة التجارية', 'Court, Commercial Division'], c: '#5b5fc7', bg: '#ebebf8', blocks: [[0, 13, 1], [2, 14, 1]] },
       { id: 'room2', i: ar ? 'ق' : 'R', name: ['قاعة الجلسات 2', 'Hearing room 2'], role: ['الإدارة العامة للخبراء · مبنى قصر العدل', 'General Department of Experts · Palace of Justice'], c: '#5a6668', bg: '#eef1f2', room: true, blocks: [[0, 8, 1], [1, 8, 1], [2, 8, 1], [3, 8, 1], [4, 8, 1], [0, 14, 1], [1, 14, 1], [2, 14, 1], [3, 14, 1], [4, 14, 1]] }
     ];
     var DIRMAP = {}; DIR.forEach(function (d0) { DIRMAP[d0.id] = d0; });
@@ -1775,7 +1819,7 @@ class Component extends DCLogic {
       var lblEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'][+p2[0]] + ' ' + (13 + (+p2[0])) + ' December 2026 · ' + times[+p2[1]];
       self.log((extraLogs || []).concat([
         ['sys', 4, 'النظام', 'System', 'أنشأ اجتماع Teams وأرسل دعوة Outlook عبر Microsoft Graph', 'Created the Teams meeting and sent the Outlook invite via Microsoft Graph', lblAr, lblEn],
-        ['sys', 4, 'النظام', 'System', 'أرسل الإشعار وطلب المستندات عبر البوابة والرسائل النصية', 'Sent the notice and document request by portal and SMS', 'أحمد وطلال (مطلوب) · حمد (اختياري)', 'Ahmad and Talal (required) · Hamad (optional)']
+        ['sys', 4, 'النظام', 'System', 'أرسل الإشعار وطلب المستندات بالرسائل النصية والبريد الإلكتروني والبوابة', 'Sent the notice and document request by SMS, e-mail and portal', 'أحمد وطلال (مطلوب) · حمد (اختياري)', 'Ahmad and Talal (required) · Hamad (optional)']
       ]), { slot: k, noticeSent: true, modal: false, toast: (ar ? 'حُجز الاجتماع: ' : 'Meeting booked: ') + lbl + (ar ? ' · أُرسلت دعوة Teams' : ' · Teams invite sent') });
     };
     var sendMeeting = function () {
@@ -1941,9 +1985,9 @@ class Component extends DCLogic {
     var checks = [
       [ar ? 'أُجيب عن مهام المحكمة السبع' : 'All seven Court tasks answered', true],
       [ar ? 'الأرقام والمجاميع متطابقة' : 'Figures and totals agree', true],
-      [ar ? 'لكل نتيجة مستند داعم' : 'Every finding has evidence', vis, ar ? 'فجوة: إشعار الدائن مستشهد به دون فحص الأصل' : 'Gap: credit note cited, original not verified'],
+      [ar ? 'لكل نتيجة مستند داعم' : 'Every finding has evidence', vis, ar ? 'فجوة: إشعار الدائن CN-2025-04 مستشهد به وغير مرفق' : 'Gap: credit note CN-2025-04 cited but not attached', ar ? '✓ ناجح · أُغلقت فجوة: إشعار الدائن CN-2025-04 أُرفق بعد الزيارة' : '✓ Passed · gap closed: credit note CN-2025-04 attached after the visit'],
       [ar ? 'ضمن الموعد النهائي للمحكمة' : "Within the Court's deadline", true]
-    ].map(function (c) { return { label: c[0], res: c[1] ? (ar ? '✓ ناجح' : '✓ Passed') : c[2], cls: c[1] ? 'tag ok' : 'tag wait' }; });
+    ].map(function (c) { return { label: c[0], res: c[1] ? (c[3] || (ar ? '✓ ناجح' : '✓ Passed')) : c[2], cls: c[1] ? 'tag ok' : 'tag wait' }; });
 
     /* ---------- where now ---------- */
     var whereNow = (ar ? 'القضية الآن: ' : 'Case now: ') + (st.registered ? nx[3 + I] : (ar ? 'لم تُحَل بعد' : 'not referred yet'));
@@ -2093,11 +2137,11 @@ class Component extends DCLogic {
     var tab = extracting ? DOCOF[activeKey] : st.docTab;
     var FV = ar ? {
       claimant: ['المدّعي', 'شركة الأفق للتوريدات', 99], defendant: ['المدّعى عليه', 'شركة المدى للخدمات', 99], amount: ['المبلغ المطالب به', '23,000.000 د.ك', 98],
-      contract: ['العقد', 'SUP-2025-01 · 12 يناير 2025', 97], court: ['المحكمة والدائرة', 'المحكمة الكلية · الدائرة التجارية', 96], gov: ['المحافظة', 'العاصمة', 95],
+      contract: ['العقد', 'SUP-2025-01 · 12 يناير 2025', 97], court: ['المحكمة والدائرة', 'المحكمة · الدائرة التجارية', 96], gov: ['المحافظة', 'العاصمة', 95],
       tasks: ['مهام الخبير', '7 مهام (فُصّلت في الحكم)', 94], deadline: ['الموعد النهائي لتقرير الخبير', '', 0]
     } : {
       claimant: ['Claimant', 'Al Ufuq Supplies Co.', 99], defendant: ['Defendant', 'Al Mada Services Co.', 99], amount: ['Amount claimed', 'KWD 23,000.000', 98],
-      contract: ['Contract', 'SUP-2025-01 · 12 Jan 2025', 97], court: ['Court and circuit', 'Court of First Instance · Commercial Circuit', 96], gov: ['Governorate', 'Capital', 95],
+      contract: ['Contract', 'SUP-2025-01 · 12 Jan 2025', 97], court: ['Court and circuit', 'Court, Commercial Division', 96], gov: ['Governorate', 'Capital', 95],
       tasks: ["Expert's tasks", '7 tasks (set out in the judgment)', 94], deadline: ["Deadline for the expert's report", '', 0]
     };
     var exFields = KEYS.map(function (k, i) {
@@ -2139,7 +2183,7 @@ class Component extends DCLogic {
         [SEG('Requests: order the defendant to pay KWD 23,000 and costs; in the alternative, appoint an accounting expert from the General Department of Experts of the Ministry of Justice.')]
       ]],
       judg: ['Preliminary judgment and mandate', [
-        [SEG('Issued by: '), SEG('Court of First Instance – Commercial Circuit', 'court')], [SEG('Case 2026-00147 · '), SEG('Capital Governorate', 'gov'), SEG(' · accounting specialty')],
+        [SEG('Issued by: '), SEG('Court, Commercial Division', 'court')], [SEG('Case 2026-00147 · '), SEG('Capital Governorate', 'gov'), SEG(' · accounting specialty')],
         [SEG('Reasoning: the dispute arises from a supply contract; the parties disagree on dues, payments, returns and deductions.')],
         [SEG('Order: the General Department of Experts is to assign an accounting expert, '), SEG('tasked to examine the contract, accounts and payments, the disputed transfer, returns, delay and deductions, prepare the final reconciliation and state the differences.', 'tasks')],
         [SEG('Date of ruling: '), SEG('not stated', 'deadline')],
@@ -2320,7 +2364,7 @@ class Component extends DCLogic {
 
       courtRows: courtRows, delivered: st.delivered, efile: efile, notOpened: !st.courtOpened,
       receiptLabel: st.courtOpened ? (ar ? 'تم الاطلاع' : 'Opened') : (ar ? 'جديد' : 'New'), receiptCls: st.courtOpened ? 'tag ok' : 'tag gold',
-      openReport: function () { self.log([['p', 8, 'نوف', 'Nouf', 'فتحت تقرير الخبير في بوابة المحكمة', "Opened the expert's report in the Court portal", 'الدائرة التجارية', 'Commercial Circuit']], { courtOpened: true, toast: ar ? 'سُجّل الاطلاع على التقرير' : 'Report opened and recorded' }); },
+      openReport: function () { self.log([['p', 8, 'نوف', 'Nouf', 'فتحت تقرير الخبير في بوابة المحكمة', "Opened the expert's report in the Court portal", 'الدائرة التجارية', 'Commercial Division']], { courtOpened: true, toast: ar ? 'سُجّل الاطلاع على التقرير' : 'Report opened and recorded' }); },
 
       kpis: kpis, deptRows: deptRows,
 
@@ -2351,6 +2395,23 @@ class Component extends DCLogic {
       attendance: attendance, trIdle: mtgEnded && st.transcript === 0, trLoading: st.transcript === 1, trReady: mtgEnded && st.transcript === 2,
       importTranscript: importTranscript, trSteps: trSteps, trLines: trLines, minSections: minSections, actions: actions, partySigs: partySigs,
       fees: fees, feesEmpty: FEES.length === 0, feesTotal: (ar ? 'المجموع ' : 'Total ') + (ar ? feeSum + ' د.ك' : 'KWD ' + feeSum),
+      confirmSlot: function () { finalizeBooking(st.slot, [['ai', 4, 'الذكاء الاصطناعي', 'AI', 'اقترح أول موعد مشترك من تقويمات Outlook', 'Proposed the first common free slot from Outlook calendars', '', ''], ['p', 4, 'محمود', 'Mahmoud', 'أكّد الموعد المقترح', 'Confirmed the proposed slot', '', '']]); },
+      moreEx: st.moreEx, toggleMoreEx: function () { set({ moreEx: !st.moreEx }); }, moreExLabel: st.moreEx ? t.lessEx : t.moreEx, moreExperts: moreExperts,
+      postOpen: st.postOpen, canPostpone: st.noticeSent && st.transcript === 0 && !st.postOpen, togglePost: function () { set({ postOpen: !st.postOpen }); },
+      postReasonOpts: t.postReasons.map(function (r, i2) { return { label: r, value: String(i2), sel: (st.postReason || 0) === i2 }; }), setPostReason: function (e) { set({ postReason: +e.target.value }); },
+      postps: (st.postps || []).map(function (p0) { return { text: t.postReasons[p0.r] + ' · ' + t.postMoved + p0.to }; }), noPostps: !(st.postps || []).length,
+      doPostpone: function () {
+        var idx = common.indexOf(st.slot), nk = common[Math.min(common.length - 1, idx + 1)], p2 = nk.split('-');
+        var lblAr = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'][+p2[0]] + ' ' + (13 + (+p2[0])) + ' ديسمبر · ' + times[+p2[1]];
+        var lblEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'][+p2[0]] + ' ' + (13 + (+p2[0])) + ' Dec · ' + times[+p2[1]];
+        var rr = st.postReason || 0;
+        self.log([['p', 5, 'محمود', 'Mahmoud', 'سجّل تأجيل الجلسة', 'Logged a session postponement', T.ar.postReasons[rr], T.en.postReasons[rr]],
+          ['ai', 5, 'الذكاء الاصطناعي', 'AI', 'اقترح أول موعد مشترك تالٍ', 'Proposed the next common free slot', lblAr, lblEn],
+          ['sys', 5, 'النظام', 'System', 'أعاد إخطار الطرفين وحدّث دعوة Teams', 'Re-notified both parties and updated the Teams invite', 'الرسائل النصية والبريد الإلكتروني والبوابة', 'SMS, e-mail and portal']],
+          { slot: nk, postOpen: false, postps: (st.postps || []).concat([{ r: rr, to: ar ? lblAr : lblEn }]), toast: (ar ? 'أُجّلت الجلسة إلى ' : 'Session moved to ') + (ar ? lblAr : lblEn) + (ar ? ' · أُعيد إخطار الطرفين' : ' · parties re-notified') });
+      },
+      paper0: !st.paper, paper1: !!st.paper,
+      scanPaper: function () { self.log([['sys', 5, 'النظام', 'System', 'مسح الأصل الورقي عند الاستقبال وفحص الوضوح', 'Scanned the paper original at intake and checked legibility', 'محاضر التسليم · 6 من 6 صفحات', 'Delivery minutes · 6 of 6 pages'], ['ai', 5, 'الذكاء الاصطناعي', 'AI', 'فهرس المستند وربطه بالمهمة 5', 'Indexed the document and linked it to task 5', '', ''], ['p', 5, 'محمود', 'Mahmoud', 'أعاد الأصل إلى المدّعى عليه بإيصال', 'Returned the original to the defendant against a receipt', 'طلال', 'Talal']], { paper: 1 }); },
       why: why, dirOpen: st.dirOpen, toggleDir: function () { set({ dirOpen: !st.dirOpen }); }, dirQ: st.dirQ || '', setDirQ: function (e) { set({ dirQ: e.target.value }); }, dirList: dirList, dirEmpty: dirList.length === 0,
       canNewMeeting: st.accepted && !st.bookingSent && !st.noticeSent, openModal: function () { openModalAt(common[0]); },
       bookingIdle: st.accepted && !st.bookingSent && !st.noticeSent, bookingPending: st.bookingSent && !st.noticeSent,
@@ -2373,7 +2434,7 @@ class Component extends DCLogic {
       dayTabs: dayTabs, saTimes: saTimes, saRows: saRows, allCells: allCells, isHybrid: st.mode === 'p',
       inviteRows: [{ k: t.ivFrom, v: ar ? 'محمود · الإدارة العامة للخبراء' : 'Mahmoud · General Department of Experts' }, { k: t.ivTo, v: ar ? 'أحمد (محامي المدّعي)؛ طلال (محامي المدّعى عليه)' : "Ahmad (claimant's lawyer); Talal (defendant's lawyer)" }, { k: t.ivOpt, v: ar ? 'حمد · رئيس قسم المحاسبة' : 'Hamad · Section Head, Accounting' }, { k: t.ivWhen, v: slotLabel + ' · ' + (ar ? '60 دقيقة' : '60 minutes') }, { k: t.ivWhere, v: st.mode === 'p' ? (ar ? 'الإدارة العامة للخبراء · قاعة الجلسات، واجتماع Microsoft Teams' : 'General Department of Experts · hearing room, and Microsoft Teams meeting') : t.teamsHead }],
       locLabel: st.mode === 'p' ? t.locP : t.locV, locValue: st.mode === 'p' ? t.locPV : t.locVV, modeText: modeText,
-      sendNotice: function () { self.log([['ai', 4, 'الذكاء الاصطناعي', 'AI', 'اقترح أول موعد مشترك وصاغ الإشعار وطلب المستندات', 'Proposed the first common slot and drafted the notice and document request', slotLabel, slotLabel], ['p', 4, 'محمود', 'Mahmoud', 'أكّد موعد الجلسة', 'Confirmed the hearing date', modeText, modeText], ['sys', 4, 'النظام', 'System', 'أنشأ اجتماع Teams وأرسل دعوة Outlook عبر Microsoft Graph', 'Created the Teams meeting and sent the Outlook invite via Microsoft Graph', 'أحمد وطلال (مطلوب) · حمد (اختياري)', 'Ahmad and Talal (required) · Hamad (optional)'], ['sys', 4, 'النظام', 'System', 'أرسل الإشعار عبر البوابة والرسائل النصية', 'Sent the notice by portal and SMS', 'مع طلب المستندات الستة', 'With the six-item document request']], { noticeSent: true, toast: ar ? 'أُرسلت دعوة Outlook مع رابط Teams إلى الطرفين' : 'Outlook invite with Teams link sent to both parties' }); },
+      sendNotice: function () { self.log([['ai', 4, 'الذكاء الاصطناعي', 'AI', 'اقترح أول موعد مشترك وصاغ الإشعار وطلب المستندات', 'Proposed the first common slot and drafted the notice and document request', slotLabel, slotLabel], ['p', 4, 'محمود', 'Mahmoud', 'أكّد موعد الجلسة', 'Confirmed the hearing date', modeText, modeText], ['sys', 4, 'النظام', 'System', 'أنشأ اجتماع Teams وأرسل دعوة Outlook عبر Microsoft Graph', 'Created the Teams meeting and sent the Outlook invite via Microsoft Graph', 'أحمد وطلال (مطلوب) · حمد (اختياري)', 'Ahmad and Talal (required) · Hamad (optional)'], ['sys', 4, 'النظام', 'System', 'أرسل الإشعار بالرسائل النصية والبريد الإلكتروني والبوابة', 'Sent the notice by SMS, e-mail and portal', 'مع طلب المستندات الستة', 'With the six-item document request']], { noticeSent: true, toast: ar ? 'أُرسلت دعوة Outlook مع رابط Teams إلى الطرفين' : 'Outlook invite with Teams link sent to both parties' }); },
       partyStatus: partyStatus,
 
       notSignedMin: !st.minutesSigned, minLabel: st.minutesSigned ? t.minSigned : t.minDraft, minCls: st.minutesSigned ? 'tag ok' : 'tag gold',
@@ -2421,7 +2482,7 @@ class Component extends DCLogic {
       reset: function () {
         [self.timer, self.exTimer, self.stTimer, self.trTimer].forEach(function (x) { if (x) clearInterval(x); }); self.timer = self.exTimer = self.stTimer = self.trTimer = null;
         try { localStorage.removeItem('es-e2e-v3'); } catch (e) {}
-        set({ role: 'nouf', view: 'c-new', menu: false, toast: '', refStep: 1, refDocs: false, deadline: '', dlErr: false, agree: false, registered: false, picked: 'A', reason: '', assigned: null, accepted: false, slot: '2-1', mode: 'v', noticeSent: false, ack: { ahmad: false, talal: false }, up: { ahmad: false, talal: false }, minutesSigned: false, cmp: null, visit: 0, signed: {}, active: 1, reportSubmitted: false, noteSel: { n1: true, n2: true }, hamadDone: false, notesSent: [], disp: {}, dreason: { n2: '' }, notesDone: false, approved: false, dsp: 0, delivered: false, courtOpened: false, auditFilter: 'all', audit: [], extract: 0, docTab: 'claim', focusKey: null, upBusy: { ahmad: false, talal: false }, drafted: {}, stream: null, chat: [], chatInput: '', calShow: { mahmoud: true, ahmad: true, talal: true }, modal: false, mTab: 'event', mtgTeams: true, mtgOffer: true, offered: [], room: 'none', mode: 'v', bookingSent: false, picks: { ahmad: [], talal: [] }, bkDone: { ahmad: false, talal: false }, transcript: 0, trStep: 0, minSel: null, extraCals: [], extraShow: {}, dirOpen: false, dirQ: '', msign: { ahmad: false, talal: false }, mobj: { ahmad: '', talal: '' }, objOpen: { ahmad: false, talal: false }, regAt: null, asgAt: null, dlvAt: null });
+        set({ role: 'nouf', view: 'c-new', menu: false, toast: '', refStep: 1, refDocs: false, deadline: '', dlErr: false, agree: false, registered: false, picked: 'A', reason: '', assigned: null, accepted: false, slot: '2-1', mode: 'v', noticeSent: false, ack: { ahmad: false, talal: false }, up: { ahmad: false, talal: false }, minutesSigned: false, cmp: null, visit: 0, signed: {}, active: 1, reportSubmitted: false, noteSel: { n1: true, n2: true }, hamadDone: false, notesSent: [], disp: {}, dreason: { n2: '' }, notesDone: false, approved: false, dsp: 0, delivered: false, courtOpened: false, auditFilter: 'all', audit: [], extract: 0, docTab: 'claim', focusKey: null, upBusy: { ahmad: false, talal: false }, drafted: {}, stream: null, chat: [], chatInput: '', calShow: { mahmoud: true, ahmad: true, talal: true }, modal: false, mTab: 'event', mtgTeams: true, mtgOffer: false, moreEx: false, postOpen: false, postReason: 0, postps: [], paper: 0, offered: [], room: 'none', mode: 'v', bookingSent: false, picks: { ahmad: [], talal: [] }, bkDone: { ahmad: false, talal: false }, transcript: 0, trStep: 0, minSel: null, extraCals: [], extraShow: {}, dirOpen: false, dirQ: '', msign: { ahmad: false, talal: false }, mobj: { ahmad: '', talal: '' }, objOpen: { ahmad: false, talal: false }, regAt: null, asgAt: null, dlvAt: null });
       }
     };
   }
